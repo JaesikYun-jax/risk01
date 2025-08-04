@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>노드-엣지 시각화</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .controls {
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .file-input {
+            margin: 10px 0;
+        }
+        
+        .file-input input[type="file"] {
+            padding: 10px;
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+        }
+        
+        .sample-data-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: background 0.3s;
+        }
+        
+        .sample-data-btn:hover {
+            background: #5a6fd8;
+        }
+        
+        .main-content {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .left-panel {
+            width: 280px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .guide-section {
+            margin-bottom: 20px;
+        }
+        
+        .guide-section h4 {
+            margin: 0 0 10px 0;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+        
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            margin-right: 8px;
+            border: 2px solid #fff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .company-color { background: #4CAF50; }
+        .event-color { background: #2196F3; }
+        .risk-color { background: #FF5722; }
+        .compete-color { background: #FF9800; }
+        .cause-color { background: #9C27B0; }
+        .facilitate-color { background: #00BCD4; }
+        .mitigate-color { background: #4CAF50; }
+        .damage-color { background: #F44336; }
+        
+        .guide-section ul {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .guide-section li {
+            margin-bottom: 5px;
+        }
+        
+        .visualization {
+            flex: 1;
+            padding: 20px;
+            height: 600px;
+            position: relative;
+        }
+        
+        .node {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .node:hover {
+            stroke: #333;
+            stroke-width: 2px;
+        }
+        
+        .link {
+            stroke: #999;
+            stroke-opacity: 0.6;
+            stroke-width: 2px;
+        }
+        
+        .node-label {
+            font-size: 12px;
+            font-weight: bold;
+            text-anchor: middle;
+            pointer-events: none;
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .info-panel {
+            background: #f8f9fa;
+            padding: 15px;
+            border-top: 1px solid #e9ecef;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .properties-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 350px;
+            max-height: 80vh;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+            overflow: hidden;
+        }
+        
+        .panel-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .panel-header h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+        
+        .close-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .panel-content {
+            padding: 20px;
+            max-height: calc(80vh - 60px);
+            overflow-y: auto;
+        }
+        
+        .property-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .property-label {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .property-value {
+            color: #666;
+            word-break: break-word;
+        }
+        
+        .node-type-company {
+            fill: #4CAF50;
+        }
+        
+        .node-type-event {
+            fill: #2196F3;
+        }
+        
+        .node-type-risk {
+            fill: #FF5722;
+        }
+        
+        .edge-compete {
+            stroke: #FF9800;
+        }
+        
+        .edge-cause {
+            stroke: #9C27B0;
+        }
+        
+        .edge-facilitate {
+            stroke: #00BCD4;
+        }
+        
+        .edge-mitigate {
+            stroke: #4CAF50;
+        }
+        
+        .edge-damage {
+            stroke: #F44336;
+        }
+        
+        .edge-label {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-size: 9px !important;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+        }
+        
+        .edge-label:hover {
+            background: rgba(255, 255, 255, 0.95);
+            font-size: 10px !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌐 노드-엣지 시각화 도구</h1>
+            <p>JSON 데이터를 업로드하여 네트워크 그래프를 시각화해보세요</p>
+        </div>
+        
+        <div class="controls">
+            <div class="file-input">
+                <label for="jsonFile">JSON 파일 선택:</label>
+                <input type="file" id="jsonFile" accept=".json">
+                <button class="sample-data-btn" onclick="loadSampleData()">샘플 데이터 로드</button>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="left-panel" id="leftPanel">
+                <div class="panel-header">
+                    <h3>📊 시각화 가이드</h3>
+                </div>
+                <div class="panel-content">
+                    <div class="guide-section">
+                        <h4>🎨 노드 타입</h4>
+                        <div class="legend-item">
+                            <div class="legend-color company-color"></div>
+                            <span>Company (회사)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color event-color"></div>
+                            <span>Event (이벤트)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color risk-color"></div>
+                            <span>Risk (리스크)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="guide-section">
+                        <h4>🔗 Edge 타입</h4>
+                        <div class="legend-item">
+                            <div class="legend-color compete-color"></div>
+                            <span>Compete (경쟁)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color cause-color"></div>
+                            <span>Cause (원인)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color facilitate-color"></div>
+                            <span>Facilitate (촉진)</span>
+                                               </div>
+                        <div class="legend-item">
+                            <div class="legend-color mitigate-color"></div>
+                            <span>Mitigate (완화)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color damage-color"></div>
+                            <span>Damage (손해)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="guide-section">
+                        <h4>💡 사용법</h4>
+                        <ul>
+                            <li>노드나 Edge를 클릭하여 상세 Property 확인</li>
+                            <li>노드를 드래그하여 위치 조정</li>
+                            <li>마우스 휠로 확대/축소</li>
+                            <li>JSON 파일 업로드로 데이터 변경</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="visualization" id="visualization">
+                <div class="tooltip" id="tooltip"></div>
+            </div>
+        </div>
+        
+        <div class="properties-panel" id="propertiesPanel">
+            <div class="panel-header">
+                <h3>Property 정보</h3>
+                <button class="close-btn" onclick="closePropertiesPanel()">×</button>
+            </div>
+            <div class="panel-content" id="panelContent">
+                <p>노드나 Edge를 클릭하여 상세 Property를 확인하세요.</p>
+            </div>
+        </div>
+        
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
