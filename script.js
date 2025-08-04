@@ -410,7 +410,7 @@ function visualizeData(data) {
 
     // 시뮬레이션 설정
     simulation = d3.forceSimulation(nodes)
-        .force('link', d3.forceLink(edges).id(d => d.id).distance(120))
+        .force('link', d3.forceLink(edges).id(d => d.id).distance(180))
         .force('charge', d3.forceManyBody().strength(-200))
         .force('center', d3.forceCenter(svg.node().clientWidth / 2, svg.node().clientHeight / 2))
         .force('collision', d3.forceCollide().radius(50));
