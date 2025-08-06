@@ -4,6 +4,9 @@ let svg;
 let g;
 let zoom;
 let tooltip;
+let currentData = null; // 현재 데이터 저장
+let filteredNodes = []; // 필터링된 노드
+let filteredEdges = []; // 필터링된 엣지
 
 // 샘플 데이터
 const sampleData = {
@@ -273,18 +276,19 @@ const sampleData = {
 
 // 색상 팔레트 - 노드 타입별 색상
 const nodeColor = d3.scaleOrdinal()
-    .domain(['Company', 'Event', 'Risk'])
-    .range(['#4CAF50', '#2196F3', '#FF5722']);
+    .domain(['Company', 'Event', 'Risk', 'Person'])
+    .range(['#4CAF50', '#2196F3', '#FF5722', '#9C27B0']);
 
 // 엣지 타입별 색상
 const edgeColor = d3.scaleOrdinal()
-    .domain(['Compete', 'Cause', 'Facilitate', 'Mitigate', 'Damage'])
-    .range(['#FF9800', '#9C27B0', '#00BCD4', '#4CAF50', '#F44336']);
+    .domain(['Compete', 'Cause', 'Facilitate', 'Mitigate', 'Damage', 'Transact', 'Collaborate', 'Employ', 'Linked', 'Profit'])
+    .range(['#FF9800', '#9C27B0', '#00BCD4', '#4CAF50', '#F44336', '#607D8B', '#795548', '#FFC107', '#E91E63', '#4CAF50']);
 
 // 초기화
 document.addEventListener('DOMContentLoaded', function() {
     initializeVisualization();
     setupEventListeners();
+    setupFilterListeners();
 });
 
 function initializeVisualization() {
@@ -328,6 +332,7 @@ function setupEventListeners() {
             reader.onload = function(e) {
                 try {
                     const data = JSON.parse(e.target.result);
+                    currentData = data;
                     visualizeData(data);
                 } catch (error) {
                     alert('JSON 파일 형식이 올바르지 않습니다.');
@@ -337,9 +342,101 @@ function setupEventListeners() {
             reader.readAsText(file);
         }
     });
+    
+    // 드로워 토글 이벤트
+    document.getElementById('leftDrawerToggle').addEventListener('click', function() {
+        toggleLeftDrawer();
+    });
+    
+    document.getElementById('rightDrawerToggle').addEventListener('click', function() {
+        toggleRightDrawer();
+    });
+    
+    // 화면 크기 변경 시 드로워 상태 조정
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 768) {
+            closeLeftDrawer();
+            closeRightDrawer();
+        }
+    });
+}
+
+function setupFilterListeners() {
+    // 노드 타입 필터 이벤트
+    document.getElementById('filter-company').addEventListener('change', updateFilters);
+    document.getElementById('filter-event').addEventListener('change', updateFilters);
+    document.getElementById('filter-risk').addEventListener('change', updateFilters);
+    document.getElementById('filter-person').addEventListener('change', updateFilters);
+    
+    // 엣지 타입 필터 이벤트
+    document.getElementById('filter-compete').addEventListener('change', updateFilters);
+    document.getElementById('filter-cause').addEventListener('change', updateFilters);
+    document.getElementById('filter-facilitate').addEventListener('change', updateFilters);
+    document.getElementById('filter-mitigate').addEventListener('change', updateFilters);
+    document.getElementById('filter-damage').addEventListener('change', updateFilters);
+    document.getElementById('filter-transact').addEventListener('change', updateFilters);
+    document.getElementById('filter-collaborate').addEventListener('change', updateFilters);
+    document.getElementById('filter-employ').addEventListener('change', updateFilters);
+    document.getElementById('filter-linked').addEventListener('change', updateFilters);
+    document.getElementById('filter-profit').addEventListener('change', updateFilters);
+}
+
+function updateFilters() {
+    if (!currentData) return;
+    
+    // 현재 필터 상태 가져오기
+    const nodeFilters = {
+        Company: document.getElementById('filter-company').checked,
+        Event: document.getElementById('filter-event').checked,
+        Risk: document.getElementById('filter-risk').checked,
+        Person: document.getElementById('filter-person').checked
+    };
+    
+    const edgeFilters = {
+        Compete: document.getElementById('filter-compete').checked,
+        Cause: document.getElementById('filter-cause').checked,
+        Facilitate: document.getElementById('filter-facilitate').checked,
+        Mitigate: document.getElementById('filter-mitigate').checked,
+        Damage: document.getElementById('filter-damage').checked,
+        Transact: document.getElementById('filter-transact').checked,
+        Collaborate: document.getElementById('filter-collaborate').checked,
+        Employ: document.getElementById('filter-employ').checked,
+        Linked: document.getElementById('filter-linked').checked,
+        Profit: document.getElementById('filter-profit').checked
+    };
+    
+    // 노드 필터링
+    filteredNodes = currentData.nodes.filter(node => {
+        if (node.type === 'Company') return nodeFilters.Company;
+        if (node.type === 'Event') return nodeFilters.Event;
+        if (node.type === 'Risk') return nodeFilters.Risk;
+        if (node.type === 'Person') return nodeFilters.Person;
+        return true;
+    });
+    
+    // 엣지 필터링 (시작/도착 노드가 모두 표시되는 경우만)
+    const visibleNodeIds = new Set(filteredNodes.map(n => {
+        if (n.type === 'Company') return n.companyID;
+        if (n.type === 'Event') return n.eventID;
+        if (n.type === 'Risk') return n.riskID;
+        if (n.type === 'Person') return n.personID;
+        return n.id;
+    }));
+    
+    filteredEdges = currentData.edges.filter(edge => {
+        // 엣지 타입 필터 확인
+        if (!edgeFilters[edge.edgeType]) return false;
+        
+        // 시작/도착 노드가 모두 표시되는지 확인
+        return visibleNodeIds.has(edge.from) && visibleNodeIds.has(edge.to);
+    });
+    
+    // 시각화 업데이트
+    visualizeData({ nodes: filteredNodes, edges: filteredEdges });
 }
 
 function loadSampleData() {
+    currentData = sampleData;
     visualizeData(sampleData);
 }
 
@@ -370,6 +467,11 @@ function visualizeData(data) {
             name = d.riskName;
             type = 'Risk';
             value = 20; // Risk 노드는 더 크게
+        } else if (d.type === 'Person') {
+            id = d.personID;
+            name = d.personName;
+            type = 'Person';
+            value = 12; // Person 노드는 작게
         }
         
         return {
@@ -481,7 +583,7 @@ function visualizeData(data) {
 
     // 화살표 마커 정의
     svg.append('defs').selectAll('marker')
-        .data(['compete', 'cause', 'facilitate', 'mitigate', 'damage'])
+        .data(['compete', 'cause', 'facilitate', 'mitigate', 'damage', 'transact', 'collaborate', 'employ', 'linked', 'profit'])
         .enter().append('marker')
         .attr('id', d => `arrow-${d}`)
         .attr('viewBox', '0 -5 10 10')
@@ -659,6 +761,28 @@ function drag(simulation) {
         .on('end', dragended);
 }
 
+// 빈 값 처리 및 날짜 형식 정규화 함수
+function normalizeValue(value) {
+    if (value === null || value === undefined || value === '') {
+        return '정보 없음';
+    }
+    return value;
+}
+
+// 날짜 형식 정규화 함수
+function normalizeDate(dateStr) {
+    if (!dateStr || dateStr === '') {
+        return '정보 없음';
+    }
+    
+    // ISO 형식 (2020-06-01T00:00:00)을 일반 형식으로 변환
+    if (dateStr.includes('T')) {
+        return dateStr.split('T')[0];
+    }
+    
+    return dateStr;
+}
+
 // 노드 속성 표시 함수
 function showNodeProperties(node) {
     const panel = document.getElementById('propertiesPanel');
@@ -675,13 +799,21 @@ function showNodeProperties(node) {
             </div>
             <div class="property-item">
                 <div class="property-label">산업</div>
-                <div class="property-value">${node.companyIndustry}</div>
+                <div class="property-value">${normalizeValue(node.companyIndustry)}</div>
             </div>
             <div class="property-item">
                 <div class="property-label">위치</div>
-                <div class="property-value">${node.companyLocation}</div>
+                <div class="property-value">${normalizeValue(node.companyLocation)}</div>
             </div>
         `;
+        if (node.companyDescription) {
+            html += `
+                <div class="property-item">
+                    <div class="property-label">설명</div>
+                    <div class="property-value">${node.companyDescription}</div>
+                </div>
+            `;
+        }
     } else if (node.type === 'Event') {
         html += `
             <div class="property-item">
@@ -694,23 +826,23 @@ function showNodeProperties(node) {
             </div>
             <div class="property-item">
                 <div class="property-label">이벤트 타입</div>
-                <div class="property-value">${node.eventType}</div>
+                <div class="property-value">${normalizeValue(node.eventType)}</div>
             </div>
             <div class="property-item">
                 <div class="property-label">상태</div>
-                <div class="property-value">${node.eventStatus}</div>
+                <div class="property-value">${normalizeValue(node.eventStatus)}</div>
             </div>
             <div class="property-item">
                 <div class="property-label">시작일</div>
-                <div class="property-value">${node.eventStartdate}</div>
+                <div class="property-value">${normalizeDate(node.eventStartdate)}</div>
             </div>
             <div class="property-item">
                 <div class="property-label">종료일</div>
-                <div class="property-value">${node.eventEnddate || '진행중'}</div>
+                <div class="property-value">${normalizeDate(node.eventEnddate)}</div>
             </div>
             <div class="property-item">
                 <div class="property-label">위치</div>
-                <div class="property-value">${node.eventLocation}</div>
+                <div class="property-value">${normalizeValue(node.eventLocation)}</div>
             </div>
         `;
     } else if (node.type === 'Risk') {
@@ -725,29 +857,56 @@ function showNodeProperties(node) {
             </div>
             <div class="property-item">
                 <div class="property-label">카테고리</div>
-                <div class="property-value">${node.riskCategory}</div>
+                <div class="property-value">${normalizeValue(node.riskCategory)}</div>
             </div>
             <div class="property-item">
                 <div class="property-label">상태</div>
-                <div class="property-value">${node.riskStatus}</div>
+                <div class="property-value">${normalizeValue(node.riskStatus)}</div>
             </div>
             <div class="property-item">
                 <div class="property-label">리스크 레벨</div>
-                <div class="property-value">${node.riskLevel}/5</div>
+                <div class="property-value">${normalizeValue(node.riskLevel)}/5</div>
             </div>
             <div class="property-item">
                 <div class="property-label">발생 가능성</div>
-                <div class="property-value">${node.riskLikelihood}/5</div>
+                <div class="property-value">${normalizeValue(node.riskLikelihood)}/5</div>
             </div>
             <div class="property-item">
                 <div class="property-label">관련자</div>
-                <div class="property-value">${node.riskStakeholder}</div>
+                <div class="property-value">${normalizeValue(node.riskStakeholder)}</div>
             </div>
             <div class="property-item">
                 <div class="property-label">평가일</div>
-                <div class="property-value">${node.riskAssessmentDate}</div>
+                <div class="property-value">${normalizeDate(node.riskAssessmentDate)}</div>
             </div>
         `;
+    } else if (node.type === 'Person') {
+        html += `
+            <div class="property-item">
+                <div class="property-label">Person ID</div>
+                <div class="property-value">${node.personID}</div>
+            </div>
+            <div class="property-item">
+                <div class="property-label">역할</div>
+                <div class="property-value">${normalizeValue(node.personRole)}</div>
+            </div>
+            <div class="property-item">
+                <div class="property-label">연락처</div>
+                <div class="property-value">${normalizeValue(node.personContact)}</div>
+            </div>
+            <div class="property-item">
+                <div class="property-label">타입</div>
+                <div class="property-value">${normalizeValue(node.personType)}</div>
+            </div>
+        `;
+        if (node.personDescription) {
+            html += `
+                <div class="property-item">
+                    <div class="property-label">설명</div>
+                    <div class="property-value">${node.personDescription}</div>
+                </div>
+            `;
+        }
     }
     
     content.innerHTML = html;
@@ -783,9 +942,30 @@ function showEdgeProperties(edge) {
     panel.style.display = 'block';
 }
 
+// 드로워 제어 함수들
+function toggleLeftDrawer() {
+    const leftPanel = document.getElementById('leftPanel');
+    leftPanel.classList.toggle('open');
+}
+
+function closeLeftDrawer() {
+    const leftPanel = document.getElementById('leftPanel');
+    leftPanel.classList.remove('open');
+}
+
+function toggleRightDrawer() {
+    const propertiesPanel = document.getElementById('propertiesPanel');
+    propertiesPanel.classList.toggle('open');
+    if (propertiesPanel.classList.contains('open')) {
+        propertiesPanel.style.display = 'block';
+    }
+}
+
 // 속성 패널 닫기 함수
 function closePropertiesPanel() {
-    document.getElementById('propertiesPanel').style.display = 'none';
+    const propertiesPanel = document.getElementById('propertiesPanel');
+    propertiesPanel.style.display = 'none';
+    propertiesPanel.classList.remove('open');
 }
 
 // 창 크기 변경 시 반응형 처리

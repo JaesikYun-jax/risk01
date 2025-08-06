@@ -1,0 +1,172 @@
+{
+    "nodes": [
+      {
+        "type": "Company",
+        "companyID": "COMP_BCCARD_1",
+        "companyName": "BC Card",
+        "companyIndustry": "Credit Card",
+        "companyLocation": "South Korea"
+      },
+      {
+        "type": "Company",
+        "companyID": "COMP_CHAICORP_1",
+        "companyName": "Chai Corporation",
+        "companyIndustry": "Fintech",
+        "companyLocation": "South Korea"
+      },
+      {
+        "type": "Company",
+        "companyID": "COMP_KIF_1",
+        "companyName": "Korea Institute of Finance",
+        "companyIndustry": "Research",
+        "companyLocation": "South Korea"
+      },
+      {
+        "type": "Person",
+        "personID": "PERS_CONSUMERA_1",
+        "personName": "A",
+        "personRole": "User",
+        "personContact": "",
+        "personType": "External"
+      },
+      {
+        "type": "Person",
+        "personID": "PERS_LEEJAEYEON_1",
+        "personName": "Lee Jae-yeon",
+        "personRole": "Research Fellow",
+        "personContact": "",
+        "personType": "External"
+      },
+      {
+        "type": "Event",
+        "eventID": "EVT_CHAICARDLAUNCH_1",
+        "eventName": "Chai Card Launch",
+        "eventType": "Product Launch",
+        "eventStatus": "Concluded",
+        "eventStartdate": "2020-06-01T00:00:00",
+        "eventEnddate": "",
+        "eventLocation": "South Korea",
+        "eventDescription": "BC Card and Chai Corporation launched the Chai Card, a prepaid reloadable card, in June 2020."
+      },
+      {
+        "type": "Event",
+        "eventID": "EVT_POLICYCHANGE_1",
+        "eventName": "Chai Card Reward Policy Change",
+        "eventType": "Policy Change",
+        "eventStatus": "Concluded",
+        "eventStartdate": "",
+        "eventEnddate": "",
+        "eventLocation": "",
+        "eventDescription": "Chai Card changed its reward point ('Beongae') policy, so that points are no longer refunded for unused boosts, which was done without sufficient prior notice to users."
+      },
+      {
+        "type": "Event",
+        "eventID": "EVT_CARDDISCONTINUATION_1",
+        "eventName": "Discontinuation of High-Benefit Credit Cards",
+        "eventType": "Business Strategy",
+        "eventStatus": "Ongoing",
+        "eventStartdate": "",
+        "eventEnddate": "",
+        "eventLocation": "South Korea",
+        "eventDescription": "Traditional credit card companies are discontinuing their high-benefit cards due to profitability concerns."
+      },
+      {
+        "type": "Risk",
+        "riskID": "RISK_CONSUMERPROTECTION_1",
+        "riskName": "Inadequate Consumer Protection for Fintech Products",
+        "riskCategory": "Regulatory",
+        "riskStatus": "Identified",
+        "riskLevel": 4,
+        "riskLikelihood": 3,
+        "riskStakeholder": "PERS_LEEJAEYEON_1",
+        "riskAssessmentDate": "2021-07-16",
+        "riskDescription": "Fintech companies like Chai Corporation are not subject to the same strict regulations (e.g., Specialized Credit Finance Business Act) as traditional card companies, leading to a lack of consumer protection."
+      },
+      {
+        "type": "Risk",
+        "riskID": "RISK_INSOLVENCY_1",
+        "riskName": "Insolvency Risk of Prepaid Service Providers",
+        "riskCategory": "Financial",
+        "riskStatus": "Identified",
+        "riskLevel": 5,
+        "riskLikelihood": 2,
+        "riskStakeholder": "PERS_LEEJAEYEON_1",
+        "riskAssessmentDate": "2021-07-16",
+        "riskDescription": "Prepaid service providers like Chai Corporation do not have depositor protection, meaning consumers could suffer significant financial losses if the provider becomes insolvent."
+      }
+    ],
+    "edges": [
+      {
+        "from": "COMP_BCCARD_1",
+        "to": "COMP_CHAICORP_1",
+        "edgeType": "Collaborate",
+        "properties": {
+          "collaborateID": "COL_BCCHAI_1",
+          "collaborateLevel": "High",
+          "collaborateDescription": "BC Card and Chai Corporation collaborated to create and launch the 'Chai Card'."
+        }
+      },
+      {
+        "from": "COMP_CHAICORP_1",
+        "to": "EVT_CHAICARDLAUNCH_1",
+        "edgeType": "Cause",
+        "properties": {
+          "causeID": "CAUSE_CHAI_LAUNCH_1",
+          "causeDate": "2020-06-01T00:00:00",
+          "causeLevel": "Direct",
+          "causeDescription": "Chai Corporation created and launched the Chai Card service."
+        }
+      },
+      {
+          "from": "PERS_CONSUMERA_1",
+          "to": "EVT_POLICYCHANGE_1",
+          "edgeType": "Cause",
+          "properties": {
+              "causepersonID": "CAUSE_USER_COMPLAINT_1",
+              "causepersonDescription": "Consumer A expressed dissatisfaction and was taken aback by the sudden policy change regarding point refunds, which happened after they signed up."
+          }
+      },
+      {
+        "from": "COMP_KIF_1",
+        "to": "PERS_LEEJAEYEON_1",
+        "edgeType": "Employ",
+        "properties": {
+          "employID": "EMP_KIF_LEE_1",
+          "employStartdate": "",
+          "employEnddate": "",
+          "employRole": "Research Fellow",
+          "employDescription": "Lee Jae-yeon is a research fellow at the Korea Institute of Finance."
+        }
+      },
+      {
+        "from": "EVT_POLICYCHANGE_1",
+        "to": "RISK_CONSUMERPROTECTION_1",
+        "edgeType": "Facilitate",
+        "properties": {
+          "facilitateRiskID": "FAC_POLICY_RISK_1",
+          "facilitateRiskLevel": "High",
+          "facilitateRiskDescription": "The sudden, unannounced change in the Chai Card's reward policy is an example that makes the risk of inadequate consumer protection tangible."
+        }
+      },
+      {
+        "from": "RISK_CONSUMERPROTECTION_1",
+        "to": "COMP_CHAICORP_1",
+        "edgeType": "Damage",
+        "properties": {
+          "companyDamageID": "DMG_REGULATORY_CHAI_1",
+          "companyDamageLevel": "Medium",
+          "companyDamageDescription": "The risk of operating without strict consumer protection regulations could lead to reputational damage and user churn for Chai Corporation."
+        }
+      },
+      {
+        "from": "RISK_INSOLVENCY_1",
+        "to": "COMP_CHAICORP_1",
+        "edgeType": "Damage",
+        "properties": {
+          "companyDamageID": "DMG_INSOLVENCY_CHAI_1",
+          "companyDamageLevel": "High",
+          "companyDamageDescription": "As a prepaid service provider, Chai Corporation is exposed to insolvency risk. If realized, this would cause major financial harm to its users and the company itself."
+        }
+      }
+    ]
+  }

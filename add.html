@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>노드-엣지 추가 도구</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .main-content {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .left-panel {
+            width: 350px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            flex-shrink: 0;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .section h3 {
+            margin: 0 0 15px 0;
+            color: #333;
+            font-size: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+            font-size: 14px;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        
+        .form-group textarea {
+            height: 80px;
+            resize: vertical;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-success {
+            background: #28a745;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+        }
+        
+        .visualization {
+            flex: 1;
+            height: 600px;
+            background: white;
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            position: relative;
+        }
+        
+        .node-list {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: white;
+        }
+        
+        .node-item {
+            padding: 8px 12px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .node-item:hover {
+            background: #f8f9fa;
+        }
+        
+        .node-item.selected {
+            background: #667eea;
+            color: white;
+        }
+        
+        .node-item:last-child {
+            border-bottom: none;
+        }
+        
+        .file-input {
+            margin-bottom: 15px;
+        }
+        
+        .file-input input[type="file"] {
+            padding: 10px;
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .status {
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            border-bottom-color: #667eea;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .property-list {
+            max-height: 150px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: white;
+            padding: 10px;
+        }
+        
+        .property-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+            align-items: center;
+        }
+        
+        .property-item input {
+            flex: 1;
+        }
+        
+        .property-item button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .add-property-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+        
+        /* 속성 패널 스타일 */
+        .properties-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 350px;
+            max-height: 80vh;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+            overflow: hidden;
+        }
+        
+        .panel-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .panel-header h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+        
+        .close-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .panel-content {
+            padding: 20px;
+            max-height: calc(80vh - 60px);
+            overflow-y: auto;
+        }
+        
+        .property-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .property-label {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .property-value {
+            color: #666;
+            word-break: break-word;
+        }
+        
+        /* 툴팁 스타일 */
+        .tooltip {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1000;
+        }
+        
+        /* 노드 타입별 색상 */
+        .node-type-company {
+            fill: #4CAF50;
+        }
+        
+        .node-type-event {
+            fill: #2196F3;
+        }
+        
+        .node-type-risk {
+            fill: #FF5722;
+        }
+        
+        .node-type-person {
+            fill: #9C27B0;
+        }
+        
+        /* 엣지 타입별 색상 */
+        .edge-compete {
+            stroke: #FF9800;
+        }
+        
+        .edge-cause {
+            stroke: #9C27B0;
+        }
+        
+        .edge-facilitate {
+            stroke: #00BCD4;
+        }
+        
+        .edge-mitigate {
+            stroke: #4CAF50;
+        }
+        
+        .edge-damage {
+            stroke: #F44336;
+        }
+        
+        .edge-transact {
+            stroke: #607D8B;
+        }
+        
+        .edge-collaborate {
+            stroke: #795548;
+        }
+        
+        .edge-employ {
+            stroke: #FFC107;
+        }
+        
+        .edge-linked {
+            stroke: #E91E63;
+        }
+        
+        .edge-profit {
+            stroke: #4CAF50;
+        }
+        
+        /* 반응형 디자인 */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .left-panel {
+                width: 100%;
+            }
+            
+            .properties-panel {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 320px;
+                height: 100vh;
+                z-index: 1000;
+                border-radius: 0;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .properties-panel.open {
+                transform: translateX(0);
+            }
+            
+            .visualization {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔧 노드-엣지 추가 도구</h1>
+            <p>JSON 파일을 불러와서 노드와 엣지를 추가하세요</p>
+        </div>
+        
+        <div class="main-content">
+            <div class="left-panel">
+                <!-- 파일 업로드 섹션 -->
+                <div class="section">
+                    <h3>📁 파일 불러오기</h3>
+                    <div class="file-input">
+                        <input type="file" id="jsonFile" accept=".json">
+                    </div>
+                    <button class="btn" onclick="loadJSONFile()">파일 불러오기</button>
+                    <div id="fileStatus"></div>
+                </div>
+                
+                <!-- 탭 네비게이션 -->
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('node')">노드 추가</div>
+                    <div class="tab" onclick="switchTab('edge')">엣지 추가</div>
+                </div>
+                
+                <!-- 노드 추가 탭 -->
+                <div id="nodeTab" class="tab-content active">
+                    <div class="section">
+                        <h3>➕ 노드 추가</h3>
+                        <div class="form-group">
+                            <label>노드 타입</label>
+                            <select id="nodeType" title="노드의 유형을 선택하세요">
+                                <option value="Company" title="기업: 회사 정보를 나타내는 노드">Company (기업)</option>
+                                <option value="Event" title="사건: 특정 이벤트나 사건을 나타내는 노드">Event (사건)</option>
+                                <option value="Risk" title="리스크: 위험 요소를 나타내는 노드">Risk (리스크)</option>
+                                <option value="Person" title="사람: 개인을 나타내는 노드">Person (사람)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>ID</label>
+                            <input type="text" id="nodeID" placeholder="예: COMP_001">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>이름</label>
+                            <input type="text" id="nodeName" placeholder="노드 이름">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>설명</label>
+                            <textarea id="nodeDescription" placeholder="노드에 대한 설명"></textarea>
+                        </div>
+                        
+                        <!-- Company 타입 속성 -->
+                        <div id="companyProperties" class="node-type-properties" style="display: none;">
+                            <div class="form-group">
+                                <label>산업</label>
+                                <input type="text" id="companyIndustry" placeholder="예: 자동차 제조" title="회사의 주요 산업 분야를 입력하세요">
+                            </div>
+                            <div class="form-group">
+                                <label>위치</label>
+                                <input type="text" id="companyLocation" placeholder="예: 대한민국" title="회사의 소재지를 입력하세요">
+                            </div>
+                        </div>
+                        
+                        <!-- Event 타입 속성 -->
+                        <div id="eventProperties" class="node-type-properties" style="display: none;">
+                            <div class="form-group">
+                                <label>이벤트 타입</label>
+                                <input type="text" id="eventType" placeholder="예: 정책 발표" title="사건의 유형을 입력하세요 (예: Cyber Attack, 정책 발표)">
+                            </div>
+                            <div class="form-group">
+                                <label>상태</label>
+                                <select id="eventStatus" title="사건의 현재 상태를 선택하세요">
+                                    <option value="Concluded">Concluded (종료)</option>
+                                    <option value="Ongoing">Ongoing (진행중)</option>
+                                    <option value="Planned">Planned (계획됨)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>시작일</label>
+                                <input type="date" id="eventStartdate" title="사건의 시작 시점을 입력하세요">
+                            </div>
+                            <div class="form-group">
+                                <label>종료일</label>
+                                <input type="date" id="eventEnddate" title="사건의 종료 시점을 입력하세요 (진행중인 경우 비워두세요)">
+                            </div>
+                            <div class="form-group">
+                                <label>위치</label>
+                                <input type="text" id="eventLocation" placeholder="예: 대한민국" title="사건이 발생한 위치를 입력하세요">
+                            </div>
+                        </div>
+                        
+                        <!-- Risk 타입 속성 -->
+                        <div id="riskProperties" class="node-type-properties" style="display: none;">
+                            <div class="form-group">
+                                <label>카테고리</label>
+                                <select id="riskCategory" title="리스크의 유형을 선택하세요">
+                                    <option value="Strategic">Strategic (전략적)</option>
+                                    <option value="Financial">Financial (재무적)</option>
+                                    <option value="Operational">Operational (운영적)</option>
+                                    <option value="Competitive">Competitive (경쟁적)</option>
+                                    <option value="Regulatory">Regulatory (규제적)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>상태</label>
+                                <select id="riskStatus" title="리스크의 현재 상태를 선택하세요">
+                                    <option value="Identified">Identified (식별됨)</option>
+                                    <option value="Mitigating">Mitigating (완화중)</option>
+                                    <option value="Resolved">Resolved (해결됨)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>리스크 레벨 (1-5)</label>
+                                <input type="number" id="riskLevel" min="1" max="5" value="3" title="파급 효과의 정도를 1-5 사이의 값으로 입력하세요">
+                            </div>
+                            <div class="form-group">
+                                <label>발생 가능성 (1-5)</label>
+                                <input type="number" id="riskLikelihood" min="1" max="5" value="3" title="발생 확률을 1-5 사이의 값으로 입력하세요">
+                            </div>
+                            <div class="form-group">
+                                <label>관련자</label>
+                                <input type="text" id="riskStakeholder" placeholder="예: 한국 자동차 기업" title="리스크의 책임자나 관련자를 입력하세요">
+                            </div>
+                            <div class="form-group">
+                                <label>평가일</label>
+                                <input type="date" id="riskAssessmentDate" title="마지막 리스크 평가일을 입력하세요">
+                            </div>
+                        </div>
+                        
+                        <!-- Person 타입 속성 -->
+                        <div id="personProperties" class="node-type-properties" style="display: none;">
+                            <div class="form-group">
+                                <label>역할</label>
+                                <input type="text" id="personRole" placeholder="예: CEO, CMO" title="개인의 직책이나 역할을 입력하세요">
+                            </div>
+                            <div class="form-group">
+                                <label>연락처</label>
+                                <input type="text" id="personContact" placeholder="예: email@example.com" title="이메일 등 연락처를 입력하세요">
+                            </div>
+                            <div class="form-group">
+                                <label>타입</label>
+                                <select id="personType" title="내부/외부 인력 구분을 선택하세요">
+                                    <option value="Internal">Internal (내부)</option>
+                                    <option value="External">External (외부)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>추가 속성</label>
+                            <div id="nodeProperties" class="property-list"></div>
+                            <button class="add-property-btn" onclick="addNodeProperty()">추가 속성</button>
+                        </div>
+                        
+                        <button class="btn btn-success" onclick="addNode()">노드 추가</button>
+                    </div>
+                </div>
+                
+                <!-- 엣지 추가 탭 -->
+                <div id="edgeTab" class="tab-content">
+                    <div class="section">
+                        <h3>🔗 엣지 추가</h3>
+                        <div class="form-group">
+                            <label>엣지 타입</label>
+                            <select id="edgeType" title="노드 간의 관계 유형을 선택하세요">
+                                <option value="Compete" title="경쟁 관계를 나타내는 엣지">Compete (경쟁)</option>
+                                <option value="Cause" title="유발 관계를 나타내는 엣지">Cause (유발)</option>
+                                <option value="Facilitate" title="촉진 관계를 나타내는 엣지">Facilitate (촉진)</option>
+                                <option value="Mitigate" title="완화 관계를 나타내는 엣지">Mitigate (완화)</option>
+                                <option value="Damage" title="손해 관계를 나타내는 엣지">Damage (손해)</option>
+                                <option value="Transact" title="거래 관계를 나타내는 엣지">Transact (거래)</option>
+                                <option value="Collaborate" title="협력 관계를 나타내는 엣지">Collaborate (협력)</option>
+                                <option value="Employ" title="고용 관계를 나타내는 엣지">Employ (고용)</option>
+                                <option value="Linked" title="연결 관계를 나타내는 엣지">Linked (연결)</option>
+                                <option value="Profit" title="이익 관계를 나타내는 엣지">Profit (이익)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>시작 노드 (From)</label>
+                            <div id="fromNodeList" class="node-list"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>도착 노드 (To)</label>
+                            <div id="toNodeList" class="node-list"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>속성</label>
+                            <div id="edgeProperties" class="property-list"></div>
+                            <button class="add-property-btn" onclick="addEdgeProperty()">속성 추가</button>
+                        </div>
+                        
+                        <button class="btn btn-success" onclick="addEdge()">엣지 추가</button>
+                    </div>
+                </div>
+                
+                <!-- 다운로드 섹션 -->
+                <div class="section">
+                    <h3>💾 파일 다운로드</h3>
+                    <button class="btn btn-secondary" onclick="downloadJSON()">JSON 다운로드</button>
+                    <div id="downloadStatus"></div>
+                </div>
+            </div>
+            
+            <div class="visualization" id="visualization">
+                <div id="graphStatus" class="status info">
+                    JSON 파일을 불러와서 그래프를 확인하세요.
+                </div>
+            </div>
+            
+            <!-- 속성 패널 -->
+            <div class="properties-panel" id="propertiesPanel">
+                <div class="panel-header">
+                    <h3>Property 정보</h3>
+                    <button class="close-btn" onclick="closePropertiesPanel()">×</button>
+                </div>
+                <div class="panel-content" id="panelContent">
+                    <p>노드나 Edge를 클릭하여 상세 Property를 확인하세요.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="add.js"></script>
+</body>
+</html> 

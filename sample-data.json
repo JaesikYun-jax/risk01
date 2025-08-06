@@ -1,126 +1,517 @@
 {
   "nodes": [
     {
-      "id": "서울",
-      "name": "서울",
-      "group": 1,
-      "value": 25
+      "type": "Company",
+      "companyID": "COMP_SNE",
+      "companyName": "SNE리서치",
+      "companyIndustry": "시장조사",
+      "companyLocation": "대한민국"
     },
     {
-      "id": "부산",
-      "name": "부산",
-      "group": 2,
-      "value": 20
+      "type": "Company",
+      "companyID": "COMP_CATL",
+      "companyName": "CATL (닝더스다이)",
+      "companyIndustry": "배터리 제조",
+      "companyLocation": "중국"
     },
     {
-      "id": "대구",
-      "name": "대구",
-      "group": 2,
-      "value": 15
+      "type": "Company",
+      "companyID": "COMP_LGE",
+      "companyName": "LG에너지솔루션",
+      "companyIndustry": "배터리 제조",
+      "companyLocation": "대한민국"
     },
     {
-      "id": "인천",
-      "name": "인천",
-      "group": 1,
-      "value": 18
+      "type": "Company",
+      "companyID": "COMP_BYD",
+      "companyName": "비야디 (BYD)",
+      "companyIndustry": "배터리 및 자동차 제조",
+      "companyLocation": "중국"
     },
     {
-      "id": "광주",
-      "name": "광주",
-      "group": 3,
-      "value": 12
+      "type": "Company",
+      "companyID": "COMP_PANASONIC",
+      "companyName": "Panasonic",
+      "companyIndustry": "전자 및 배터리 제조",
+      "companyLocation": "일본"
     },
     {
-      "id": "대전",
-      "name": "대전",
-      "group": 3,
-      "value": 10
+      "type": "Company",
+      "companyID": "COMP_SKON",
+      "companyName": "SK On",
+      "companyIndustry": "배터리 제조",
+      "companyLocation": "대한민국"
     },
     {
-      "id": "울산",
-      "name": "울산",
-      "group": 2,
-      "value": 8
+      "type": "Company",
+      "companyID": "COMP_SAMSUNGSDI",
+      "companyName": "삼성SDI",
+      "companyIndustry": "배터리 제조",
+      "companyLocation": "대한민국"
     },
     {
-      "id": "세종",
-      "name": "세종",
-      "group": 3,
-      "value": 5
+      "type": "Company",
+      "companyID": "COMP_CALB",
+      "companyName": "중항리튬전지 (CALB)",
+      "companyIndustry": "배터리 제조",
+      "companyLocation": "중국"
     },
     {
-      "id": "수원",
-      "name": "수원",
-      "group": 1,
-      "value": 16
+      "type": "Company",
+      "companyID": "COMP_GOTION",
+      "companyName": "궈쉬안하이테크",
+      "companyIndustry": "배터리 제조",
+      "companyLocation": "중국"
     },
     {
-      "id": "창원",
-      "name": "창원",
-      "group": 2,
-      "value": 9
-    }
-  ],
-  "links": [
-    {
-      "source": "서울",
-      "target": "부산",
-      "value": 8
+      "type": "Company",
+      "companyID": "COMP_SUNWODA",
+      "companyName": "신왕다 (Sunwoda)",
+      "companyIndustry": "배터리 제조",
+      "companyLocation": "중국"
     },
     {
-      "source": "서울",
-      "target": "인천",
-      "value": 5
+      "type": "Company",
+      "companyID": "COMP_SVOLT",
+      "companyName": "펑차오에너지 (SVOLT)",
+      "companyIndustry": "배터리 제조",
+      "companyLocation": "중국"
     },
     {
-      "source": "서울",
-      "target": "수원",
-      "value": 4
+      "type": "Company",
+      "companyID": "COMP_KIA",
+      "companyName": "기아",
+      "companyIndustry": "자동차 제조",
+      "companyLocation": "대한민국"
     },
     {
-      "source": "부산",
-      "target": "대구",
-      "value": 6
+      "type": "Company",
+      "companyID": "COMP_SSANGYONG",
+      "companyName": "쌍용차",
+      "companyIndustry": "자동차 제조",
+      "companyLocation": "대한민국"
     },
     {
-      "source": "부산",
-      "target": "울산",
-      "value": 3
+      "type": "Company",
+      "companyID": "COMP_MOLIT",
+      "companyName": "국토교통부",
+      "companyIndustry": "정부 기관",
+      "companyLocation": "대한민국"
     },
     {
-      "source": "부산",
-      "target": "창원",
-      "value": 4
+      "type": "Person",
+      "personID": "PERS_CSY",
+      "personName": "최수연",
+      "personRole": "기자",
+      "personContact": null,
+      "personType": "External"
     },
     {
-      "source": "대구",
-      "target": "울산",
-      "value": 2
+      "type": "Event",
+      "eventID": "EVT_MARKET_REPORT_22H1",
+      "eventName": "2022년 상반기 글로벌 전기차 배터리 시장 점유율 발표",
+      "eventType": "시장 분석 보고",
+      "eventStatus": "Concluded",
+      "eventStartdate": "2022-08-02",
+      "eventEnddate": null,
+      "eventLocation": "글로벌",
+      "eventDescription": "SNE리서치가 2022년 상반기 글로벌 전기차 배터리 시장 점유율을 발표. 중국 기업의 점유율이 56%에 달하며 크게 약진했고, 한국 3사의 점유율은 하락세를 보임."
     },
     {
-      "source": "인천",
-      "target": "수원",
-      "value": 3
+      "type": "Event",
+      "eventID": "EVT_SUBSIDY_CHANGE_2021",
+      "eventName": "2021년 전기차 보조금 상한제 도입 및 변경",
+      "eventType": "정책 변경",
+      "eventStatus": "Concluded",
+      "eventStartdate": "2021-01-13",
+      "eventEnddate": null,
+      "eventLocation": "대한민국",
+      "eventDescription": "전기차 보조금이 최대 700만원으로 축소되고 고가차는 차등 지급되며, 플러그인하이브리드차 보조금은 폐지됨."
     },
     {
-      "source": "광주",
-      "target": "대전",
-      "value": 4
+      "type": "Event",
+      "eventID": "EVT_CHARGER_INSTALL_2021",
+      "eventName": "350kW급 초급속 충전기 구축",
+      "eventType": "인프라 구축",
+      "eventStatus": "Concluded",
+      "eventStartdate": "2021-01-01",
+      "eventEnddate": "2021-12-31",
+      "eventLocation": "대한민국",
+      "eventDescription": "주요 고속도로 휴게소 등에 350kW급 초급속 충전기 70기 이상 구축."
     },
     {
-      "source": "대전",
-      "target": "세종",
-      "value": 2
+      "type": "Risk",
+      "riskID": "RISK_KR_SHARE_DROP",
+      "riskName": "한국 배터리 3사 시장 점유율 하락",
+      "riskCategory": "Strategic",
+      "riskStatus": "Identified",
+      "riskLevel": 4,
+      "riskLikelihood": 5,
+      "riskStakeholder": "COMP_LGE, COMP_SKON, COMP_SAMSUNGSDI",
+      "riskAssessmentDate": "2022-08-03",
+      "riskDescription": "2022년 상반기 한국 배터리 3사의 합산 점유율이 전년 동기 34.9%에서 25.8%로 9.1%p 하락함."
     },
     {
-      "source": "수원",
-      "target": "대전",
-      "value": 5
+      "type": "Risk",
+      "riskID": "RISK_CN_AGGRESSION",
+      "riskName": "중국 배터리 기업의 공격적인 해외 시장 개척",
+      "riskCategory": "Competitive",
+      "riskStatus": "Ongoing",
+      "riskLevel": 5,
+      "riskLikelihood": 5,
+      "riskStakeholder": "글로벌 비중국계 배터리 제조사",
+      "riskAssessmentDate": "2022-08-03",
+      "riskDescription": "CATL, BYD를 필두로 한 중국 기업들이 세 자릿수 성장률을 기록하며 북미, 유럽, 한국 등 해외 시장에 공격적으로 진출하고 있음."
     },
     {
-      "source": "창원",
-      "target": "대구",
-      "value": 3
-    }
-  ]
-} 
+      "type": "Company",
+      "companyID": "KADDI_001",
+      "companyName": "사단법인 한국금형산업진흥회",
+      "companyIndustry": "산업 진흥",
+      "companyLocation": "광주광역시 광산구 평동산단로143번길 52 (월전동)"
+    },
+      {
+        "type": "Company",
+        "companyID": "KOTRA_001",
+        "companyName": "KOTRA",
+        "companyIndustry": "무역 진흥",
+        "companyLocation": "대한민국"
+      },
+      {
+        "type": "Company",
+        "companyID": "CAAM_001",
+        "companyName": "중국자동차산업협회",
+        "companyIndustry": "자동차",
+        "companyLocation": "중국"
+      },
+      {
+        "type": "Company",
+        "companyID": "TESLA_001",
+        "companyName": "테슬라",
+        "companyIndustry": "자동차 제조",
+        "companyLocation": "미국"
+      },
+      {
+        "type": "Company",
+        "companyID": "NIO_001",
+        "companyName": "니오",
+        "companyIndustry": "자동차 제조",
+        "companyLocation": "중국"
+      },
+      {
+        "type": "Company",
+        "companyID": "XPENG_001",
+        "companyName": "샤오펑모터스",
+        "companyIndustry": "자동차 제조",
+        "companyLocation": "중국"
+      },
+      {
+        "type": "Company",
+        "companyID": "BYD_001",
+        "companyName": "비야디",
+        "companyIndustry": "자동차 및 배터리 제조",
+        "companyLocation": "중국"
+      },
+      {
+        "type": "Company",
+        "companyID": "GOV_CN_001",
+        "companyName": "중국 국무원",
+        "companyIndustry": "정부 기관",
+        "companyLocation": "중국"
+      },
+      {
+        "type": "Company",
+        "companyID": "GOV_CN_002",
+        "companyName": "중국 재정부",
+        "companyIndustry": "정부 기관",
+        "companyLocation": "중국"
+      },
+      {
+        "type": "Company",
+        "companyID": "GOV_CN_003",
+        "companyName": "중국 공업정보화부",
+        "companyIndustry": "정부 기관",
+        "companyLocation": "중국"
+      },
+      {
+        "type": "Company",
+        "companyID": "KR_Auto_001",
+        "companyName": "한국 자동차 기업",
+        "companyIndustry": "자동차 제조",
+        "companyLocation": "대한민국"
+      },
+      {
+        "type": "Event",
+        "eventID": "EVT_001",
+        "eventName": "신에너지차 산업 발전 계획안(2021~2035년) 통과",
+        "eventType": "정책 발표",
+        "eventStatus": "Concluded",
+        "eventStartdate": "2020-10-09",
+        "eventEnddate": null,
+        "eventLocation": "중국",
+        "eventDescription": "중국 국무원이 신에너지차 산업의 시장주도형 성장을 촉진하고, 2025년까지 신차 판매 중 신에너지차 비중을 25%까지 끌어올리는 목표를 포함한 계획안을 통과시킴."
+      },
+      {
+        "type": "Event",
+        "eventID": "EVT_002",
+        "eventName": "신에너지차 보조금 지급 2022년까지 연장",
+        "eventType": "정책 발표",
+        "eventStatus": "Concluded",
+        "eventStartdate": "2020-04-23",
+        "eventEnddate": null,
+        "eventLocation": "중국",
+        "eventDescription": "중국 재정부, 공업정보화부 등이 기존에 2020년 종료 예정이던 신에너지차 보조금 지급을 2022년까지 연장하는 방안을 발표함. 보조금 규모는 매년 단계적으로 삭감됨."
+      },
+      {
+        "type": "Event",
+        "eventID": "EVT_003",
+        "eventName": "코로나19로 인한 상반기 신에너지차 판매량 감소",
+        "eventType": "시장 동향",
+        "eventStatus": "Concluded",
+        "eventStartdate": "2020-01-01",
+        "eventEnddate": "2020-06-30",
+        "eventLocation": "중국",
+        "eventDescription": "2020년 상반기 중국 신에너지차 판매량이 코로나19 영향으로 전년 동기 대비 36.5% 감소한 39만 7000대에 그침."
+      },
+      {
+        "type": "Event",
+        "eventID": "EVT_004",
+        "eventName": "하반기 신에너지차 시장 회복세",
+        "eventType": "시장 동향",
+        "eventStatus": "Ongoing",
+        "eventStartdate": "2020-07-01",
+        "eventEnddate": null,
+        "eventLocation": "중국",
+        "eventDescription": "2020년 3분기 신에너지차 판매량이 동기 대비 40.8% 증가하는 등 하반기 들어 시장이 회복세를 보임."
+      },
+      {
+        "type": "Risk",
+        "riskID": "RSK_001",
+        "riskName": "중국 신에너지차 시장 경쟁 심화",
+        "riskCategory": "Strategic",
+        "riskStatus": "Identified",
+        "riskLevel": 4,
+        "riskLikelihood": 5,
+        "riskStakeholder": "한국 자동차 기업",
+        "riskAssessmentDate": "2020-11-17",
+        "riskDescription": "중국 정부의 신에너지차 육성 정책과 테슬라를 비롯한 현지 업체들의 공세로 중국 시장 내 경쟁이 심화되고 있으며, 이는 한국 자동차 기업의 중국 시장 진출에 위협 요인이 됨."
+      },
+      {
+        "type": "Risk",
+        "riskID": "RSK_002",
+        "riskName": "구매 보조금 축소로 인한 판매량 변동성",
+        "riskCategory": "Financial",
+        "riskStatus": "Mitigating",
+        "riskLevel": 3,
+        "riskLikelihood": 4,
+        "riskStakeholder": "신에너지차 제조사 전체",
+        "riskAssessmentDate": "2020-11-17",
+        "riskDescription": "2019년 구매 보조금 축소로 신에너지차 판매량이 주춤했으나, 2022년까지 보조금 지급이 연장되어 단기적 리스크는 완화됨. 그러나 단계적 삭감으로 인한 미래 판매량 변동 가능성이 존재함."
+      }
+    ],
+    "edges": [
+      {
+        "from": "COMP_CATL",
+        "to": "COMP_LGE",
+        "edgeType": "Compete",
+        "properties": {
+          "competeID": "COMPETE_001",
+          "competeLevel": 5,
+          "competeDescription": "글로벌 전기차 배터리 시장 1위와 2위 자리를 두고 점유율 경쟁. 2022년 상반기 CATL은 34.8%, LG에너지솔루션은 14.4%의 점유율을 기록."
+        }
+      },
+      {
+        "from": "COMP_BYD",
+        "to": "COMP_LGE",
+        "edgeType": "Compete",
+        "properties": {
+          "competeID": "COMPETE_002",
+          "competeLevel": 5,
+          "competeDescription": "글로벌 전기차 배터리 시장 2위와 3위 자리를 두고 경쟁. 2022년 상반기 BYD는 점유율을 11.8%로 크게 늘리며 LG에너지솔루션을 추격."
+        }
+      },
+      {
+        "from": "COMP_CATL",
+        "to": "COMP_KIA",
+        "edgeType": "Transact",
+        "properties": {
+          "transactID": "TRANS_001",
+          "transactDescription": "CATL이 기아의 신형 니로 전기차(Niro EV) 모델에 배터리를 공급함."
+        }
+      },
+      {
+        "from": "COMP_BYD",
+        "to": "COMP_SSANGYONG",
+        "edgeType": "Transact",
+        "properties": {
+          "transactID": "TRANS_002",
+          "transactDescription": "BYD가 2023년 출시 예정인 쌍용차의 신형 전기차에 배터리를 탑재할 예정."
+        }
+      },
+      {
+        "from": "COMP_SNE",
+        "to": "EVT_MARKET_REPORT_22H1",
+        "edgeType": "Cause",
+        "properties": {
+          "causeID": "CAUSE_001",
+          "causeDate": "2022-08-02",
+          "causeLevel": 5,
+          "causeDescription": "SNE리서치가 2022년 상반기 글로벌 전기차 배터리 시장에 대한 보고서를 발표함."
+        }
+      },
+      {
+        "from": "COMP_MOLIT",
+        "to": "EVT_SUBSIDY_CHANGE_2021",
+        "edgeType": "Cause",
+        "properties": {
+          "causeID": "CAUSE_002",
+          "causeDate": "2021-01-13",
+          "causeLevel": 5,
+          "causeDescription": "국토교통부가 2021년 변경되는 자동차 관련 제도의 일환으로 전기차 보조금 변경안을 발표함."
+        }
+      },
+      {
+        "from": "RISK_KR_SHARE_DROP",
+        "to": "COMP_LGE",
+        "edgeType": "Damage",
+        "properties": {
+          "companyDamageID": "DMG_001",
+          "companyDamageLevel": 5,
+          "companyDamageDescription": "LG에너지솔루션의 시장 점유율이 2021년 23.8%에서 2022년 상반기 14.4%로 하락함."
+        }
+      },
+      {
+        "from": "RISK_KR_SHARE_DROP",
+        "to": "COMP_SAMSUNGSDI",
+        "edgeType": "Damage",
+        "properties": {
+          "companyDamageID": "DMG_002",
+          "companyDamageLevel": 3,
+          "companyDamageDescription": "삼성SDI의 시장 점유율이 2021년 5.8%에서 2022년 상반기 4.9%로 하락함."
+        }
+      },
+      {
+        "from": "RISK_CN_AGGRESSION",
+        "to": "COMP_LGE",
+        "edgeType": "Damage",
+        "properties": {
+          "companyDamageID": "DMG_003",
+          "companyDamageLevel": 5,
+          "companyDamageDescription": "중국 기업들의 높은 성장률과 공격적인 해외 진출은 LG에너지솔루션과 같은 기존 시장 강자에게 직접적인 경쟁 위협으로 작용함."
+        }
+      },
+      {
+        "from": "TESLA_001",
+        "to": "NIO_001",
+        "edgeType": "Compete",
+        "properties": {
+          "competeID": "COMP_001",
+          "competeLevel": 5,
+          "competeDescription": "중국 신에너지차 시장에서 판매량과 기술 리더십을 두고 경쟁. 니오는 배터리 스와프 모델로 테슬라와 차별화를 시도함."
+        }
+      },
+      {
+        "from": "TESLA_001",
+        "to": "XPENG_001",
+        "edgeType": "Compete",
+        "properties": {
+          "competeID": "COMP_002",
+          "competeLevel": 5,
+          "competeDescription": "중국 신에너지차 시장에서 경쟁. 샤오펑모터스는 긴 주행거리를 장점으로 테슬라와 경쟁함."
+        }
+      },
+      {
+        "from": "TESLA_001",
+        "to": "BYD_001",
+        "edgeType": "Compete",
+        "properties": {
+          "competeID": "COMP_003",
+          "competeLevel": 5,
+          "competeDescription": "중국 신에너지차 시장에서 경쟁. 비야디는 자체 개발한 '블레이드 배터리'의 안정성을 내세워 테슬라와 경쟁함."
+        }
+      },
+      {
+        "from": "GOV_CN_001",
+        "to": "EVT_001",
+        "edgeType": "Cause",
+        "properties": {
+          "causeID": "CAUSE_001",
+          "causeDate": "2020-10-09",
+          "causeLevel": 5,
+          "causeDescription": "중국 국무원이 '신에너지차 산업 발전 계획안(2021~2035년)'을 통과시킴."
+        }
+      },
+      {
+        "from": "GOV_CN_002",
+        "to": "EVT_002",
+        "edgeType": "Cause",
+        "properties": {
+          "causeID": "CAUSE_002",
+          "causeDate": "2020-04-23",
+          "causeLevel": 5,
+          "causeDescription": "중국 재정부가 공업정보화부와 함께 신에너지차 보조금 연장 방안을 발표함."
+        }
+      },
+      {
+        "from": "GOV_CN_003",
+        "to": "EVT_002",
+        "edgeType": "Cause",
+        "properties": {
+          "causeID": "CAUSE_003",
+          "causeDate": "2020-04-23",
+          "causeLevel": 5,
+          "causeDescription": "중국 공업정보화부가 재정부와 함께 신에너지차 보조금 연장 방안을 발표함."
+        }
+      },
+      {
+        "from": "EVT_002",
+        "to": "EVT_004",
+        "edgeType": "Facilitate",
+        "properties": {
+          "facilitateRiskID": "FAC_EVT_001",
+          "facilitateRiskLevel": 5,
+          "facilitateRiskDescription": "정부의 보조금 연장 정책이 신에너지차 수요를 직접적으로 자극하여 하반기 시장 회복세를 이끌어냄."
+        }
+      },
+      {
+        "from": "EVT_002",
+        "to": "EVT_003",
+        "edgeType": "Mitigate",
+        "properties": {
+          "mitigateRiskID": "MIT_EVT_001",
+          "mitigateRiskLevel": 3,
+          "mitigateRiskDescription": "신에너지차 보조금 연장 정책이 코로나19로 위축되었던 시장의 판매량 감소 영향을 완화하고 회복을 도움."
+        }
+      },
+      {
+        "from": "EVT_001",
+        "to": "RSK_001",
+        "edgeType": "Facilitate",
+        "properties": {
+          "facilitateRiskID": "FAC_RSK_001",
+          "facilitateRiskLevel": 5,
+          "facilitateRiskDescription": "'신에너지차 산업 발전 계획안'이 제시한 높은 성장 목표(2025년 25% 비중)가 시장 확대를 유도하며, 결과적으로 국내외 자동차 업체들의 경쟁을 심화시킴."
+        }
+      },
+      {
+        "from": "EVT_002",
+        "to": "RSK_002",
+        "edgeType": "Mitigate",
+        "properties": {
+          "mitigateRiskID": "MIT_RSK_001",
+          "mitigateRiskLevel": 5,
+          "mitigateRiskDescription": "보조금 지급을 2022년까지 연장하는 정책이 발표됨에 따라, 보조금 축소 및 폐지로 인한 단기적 판매량 급감 리스크가 완화됨."
+        }
+      },
+      {
+        "from": "RSK_001",
+        "to": "KR_Auto_001",
+        "edgeType": "Damage",
+        "properties": {
+          "companyDamageID": "DMG_001",
+          "companyDamageLevel": 4,
+          "companyDamageDescription": "테슬라 및 중국 현지 기업들의 공세로 심화된 중국 시장 경쟁은 한국 자동차 기업들에게 시장 점유율 하락 등의 잠재적 손해를 유발할 수 있어, 경쟁력 강화 대책이 필요한 상황임."
+        }
+      }
+    ]
+  }

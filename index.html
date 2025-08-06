@@ -75,6 +75,34 @@
             box-shadow: 0 5px 20px rgba(0,0,0,0.1);
             overflow: hidden;
             flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+        
+        .drawer-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .drawer-toggle:hover {
+            transform: scale(1.1);
+        }
+        
+        .drawer-toggle.right {
+            left: auto;
+            right: 20px;
         }
         
         .guide-section {
@@ -92,6 +120,23 @@
             align-items: center;
             margin-bottom: 8px;
             font-size: 12px;
+        }
+        
+        .legend-item input[type="checkbox"] {
+            margin-right: 8px;
+            cursor: pointer;
+        }
+        
+        .legend-item input[type="checkbox"]:checked + .legend-color {
+            opacity: 1;
+        }
+        
+        .legend-item input[type="checkbox"]:not(:checked) + .legend-color {
+            opacity: 0.3;
+        }
+        
+        .legend-item input[type="checkbox"]:not(:checked) + .legend-color + span {
+            opacity: 0.5;
         }
         
         .legend-color {
@@ -258,6 +303,10 @@
             fill: #FF5722;
         }
         
+        .node-type-person {
+            fill: #9C27B0;
+        }
+        
         .edge-compete {
             stroke: #FF9800;
         }
@@ -278,6 +327,26 @@
             stroke: #F44336;
         }
         
+        .edge-transact {
+            stroke: #607D8B;
+        }
+        
+        .edge-collaborate {
+            stroke: #795548;
+        }
+        
+        .edge-employ {
+            stroke: #FFC107;
+        }
+        
+        .edge-linked {
+            stroke: #E91E63;
+        }
+        
+        .edge-profit {
+            stroke: #4CAF50;
+        }
+        
         .edge-label {
             background: rgba(255, 255, 255, 0.8);
             padding: 2px 4px;
@@ -291,6 +360,101 @@
             background: rgba(255, 255, 255, 0.95);
             font-size: 10px !important;
         }
+        
+        /* 반응형 디자인 */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .left-panel {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 280px;
+                height: 100vh;
+                z-index: 1000;
+                border-radius: 0;
+                transform: translateX(-100%);
+            }
+            
+            .left-panel.open {
+                transform: translateX(0);
+            }
+            
+            .properties-panel {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 320px;
+                height: 100vh;
+                z-index: 1000;
+                border-radius: 0;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .properties-panel.open {
+                transform: translateX(0);
+            }
+            
+            .drawer-toggle {
+                display: block;
+            }
+            
+            .visualization {
+                margin-top: 80px;
+                height: calc(100vh - 120px);
+            }
+            
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .header {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 20px;
+            }
+            
+            .controls {
+                padding: 15px;
+            }
+            
+            .file-input input[type="file"] {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            .sample-data-btn {
+                width: 100%;
+                margin-left: 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .left-panel {
+                width: 100vw;
+            }
+            
+            .properties-panel {
+                width: 100vw;
+            }
+            
+            .drawer-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+            }
+            
+            .header h1 {
+                font-size: 18px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -298,6 +462,11 @@
         <div class="header">
             <h1>🌐 노드-엣지 시각화 도구</h1>
             <p>JSON 데이터를 업로드하여 네트워크 그래프를 시각화해보세요</p>
+            <div style="margin-top: 15px;">
+                <a href="add.html" style="background: rgba(255,255,255,0.2); color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: bold; transition: background 0.3s;">
+                    🔧 노드-엣지 추가 도구
+                </a>
+            </div>
         </div>
         
         <div class="controls">
@@ -309,48 +478,92 @@
         </div>
         
         <div class="main-content">
+            <!-- 모바일 드로워 토글 버튼 -->
+            <button class="drawer-toggle" id="leftDrawerToggle">
+                <span>📊</span>
+            </button>
+            
             <div class="left-panel" id="leftPanel">
                 <div class="panel-header">
                     <h3>📊 시각화 가이드</h3>
+                    <button class="close-btn" onclick="closeLeftDrawer()">×</button>
                 </div>
                 <div class="panel-content">
                     <div class="guide-section">
                         <h4>🎨 노드 타입</h4>
                         <div class="legend-item">
+                            <input type="checkbox" id="filter-company" checked>
                             <div class="legend-color company-color"></div>
                             <span>Company (회사)</span>
                         </div>
                         <div class="legend-item">
+                            <input type="checkbox" id="filter-event" checked>
                             <div class="legend-color event-color"></div>
                             <span>Event (이벤트)</span>
                         </div>
                         <div class="legend-item">
+                            <input type="checkbox" id="filter-risk" checked>
                             <div class="legend-color risk-color"></div>
                             <span>Risk (리스크)</span>
+                        </div>
+                        <div class="legend-item">
+                            <input type="checkbox" id="filter-person" checked>
+                            <div class="legend-color" style="background: #9C27B0;"></div>
+                            <span>Person (사람)</span>
                         </div>
                     </div>
                     
                     <div class="guide-section">
                         <h4>🔗 Edge 타입</h4>
                         <div class="legend-item">
+                            <input type="checkbox" id="filter-compete" checked>
                             <div class="legend-color compete-color"></div>
                             <span>Compete (경쟁)</span>
                         </div>
                         <div class="legend-item">
+                            <input type="checkbox" id="filter-cause" checked>
                             <div class="legend-color cause-color"></div>
-                            <span>Cause (원인)</span>
+                            <span>Cause (유발)</span>
                         </div>
                         <div class="legend-item">
+                            <input type="checkbox" id="filter-facilitate" checked>
                             <div class="legend-color facilitate-color"></div>
                             <span>Facilitate (촉진)</span>
-                                               </div>
+                        </div>
                         <div class="legend-item">
+                            <input type="checkbox" id="filter-mitigate" checked>
                             <div class="legend-color mitigate-color"></div>
                             <span>Mitigate (완화)</span>
                         </div>
                         <div class="legend-item">
+                            <input type="checkbox" id="filter-damage" checked>
                             <div class="legend-color damage-color"></div>
                             <span>Damage (손해)</span>
+                        </div>
+                        <div class="legend-item">
+                            <input type="checkbox" id="filter-transact" checked>
+                            <div class="legend-color" style="background: #607D8B;"></div>
+                            <span>Transact (거래)</span>
+                        </div>
+                        <div class="legend-item">
+                            <input type="checkbox" id="filter-collaborate" checked>
+                            <div class="legend-color" style="background: #795548;"></div>
+                            <span>Collaborate (협력)</span>
+                        </div>
+                        <div class="legend-item">
+                            <input type="checkbox" id="filter-employ" checked>
+                            <div class="legend-color" style="background: #FFC107;"></div>
+                            <span>Employ (고용)</span>
+                        </div>
+                        <div class="legend-item">
+                            <input type="checkbox" id="filter-linked" checked>
+                            <div class="legend-color" style="background: #E91E63;"></div>
+                            <span>Linked (연결)</span>
+                        </div>
+                        <div class="legend-item">
+                            <input type="checkbox" id="filter-profit" checked>
+                            <div class="legend-color" style="background: #4CAF50;"></div>
+                            <span>Profit (이익)</span>
                         </div>
                     </div>
                     
@@ -380,6 +593,11 @@
                 <p>노드나 Edge를 클릭하여 상세 Property를 확인하세요.</p>
             </div>
         </div>
+        
+        <!-- 모바일 속성 패널 토글 버튼 -->
+        <button class="drawer-toggle right" id="rightDrawerToggle">
+            <span>📋</span>
+        </button>
         
 
     </div>
